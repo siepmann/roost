@@ -275,7 +275,7 @@ export function AcPanel({
               )}
             </span>
             <button className="chip" onClick={onOpenTimer}>
-              {tr("ac.open")}
+              {tr("common.open")}
             </button>
           </div>
         </section>

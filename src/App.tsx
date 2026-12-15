@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { invoke } from "@tauri-apps/api/core";
 import { getProfile, getState, listDevices, resetClientId, type Device, type Settings as Cfg } from "./lg";
+import { About } from "./About";
 import { Detail } from "./Detail";
 import { Home } from "./Home";
 import { tr, timeOfDay, useLanguage } from "./i18n";
@@ -35,6 +36,7 @@ export default function App() {
   const [busy, setBusy] = useState(false);
   const [showSettings, setShowSettings] = useState(false);
   const [showTimer, setShowTimer] = useState(false);
+  const [showAbout, setShowAbout] = useState(false);
 
   // What the list shows for each device, kept up to date from reads, commands and live events.
   const [power, setPower] = useState<Record<string, boolean | undefined>>({});
@@ -281,6 +283,8 @@ export default function App() {
 
   if (!patLoaded) return null;
 
+  if (showAbout) return <About onBack={() => setShowAbout(false)} />;
+
   if (showSettings || !pat) {
     return (
       <Settings
@@ -296,6 +300,7 @@ export default function App() {
         lastEvent={lastEvent}
         onToggleLive={live.toggle}
         onReconnect={live.reconnect}
+        onAbout={() => setShowAbout(true)}
         error={error}
         onBack={pat ? () => setShowSettings(false) : undefined}
       />

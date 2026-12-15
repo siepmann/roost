@@ -1,15 +1,10 @@
 import { useState } from "react";
-import { openUrl } from "@tauri-apps/plugin-opener";
+import { PAT_URL, openExternal } from "./external";
 import { REGIONS, type Region, type Settings as Cfg } from "./lg";
 import { LANGUAGES, getLanguage, liveText, setLanguage, tr, type Key, type Lang } from "./i18n";
 import "./detail.css";
 
-const PAT_SITE = "https://connect-pat.lgthinq.com";
-/** Opens LG's token page in the default browser (plain browser in demo mode). */
-function openPatSite() {
-  if ("__TAURI_INTERNALS__" in window && !("__LG_DEMO__" in window)) void openUrl(PAT_SITE);
-  else window.open(PAT_SITE, "_blank");
-}
+const openPatSite = () => openExternal(PAT_URL);
 
 interface Props {
   settings: Cfg;
@@ -25,6 +20,7 @@ interface Props {
   onToggleLive: (on: boolean) => void;
   onReconnect: () => void;
   error: string;
+  onAbout: () => void;
   onBack?: () => void;
 }
 
@@ -181,6 +177,15 @@ export function Settings(p: Props) {
           )}
         </section>
       )}
+
+      <section className="card list">
+        <div className="row-toggle">
+          <span>{tr("settings.about")}</span>
+          <button className="chip" onClick={p.onAbout}>
+            {tr("common.open")}
+          </button>
+        </div>
+      </section>
 
       <p className="muted small center">{tr("settings.disclaimer")}</p>
     </div>
