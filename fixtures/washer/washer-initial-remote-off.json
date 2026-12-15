@@ -1,0 +1,81 @@
+{
+  "deviceType": "DEVICE_WASHER",
+  "modelName": "F_B7_F___W.B_1QEUK",
+  "source": "Verbatim capture from a real washer (powered on, idle); identifiers removed.",
+  "notes": "Idle (INITIAL) with Remote Start off. The API exposes no cycle, temperature, spin or rinse settings: those exist only in the LG app. The profile adds `detergent.detergentSetting` and a writable `timer.relativeHourToStop` (3-19 h, delayed end).",
+  "state": [
+    {
+      "runState": { "currentState": "INITIAL" },
+      "remoteControlEnable": { "remoteControlEnabled": false },
+      "timer": {
+        "remainHour": 0,
+        "remainMinute": 0,
+        "relativeHourToStop": 0,
+        "relativeMinuteToStop": 0,
+        "totalHour": 0,
+        "totalMinute": 0
+      },
+      "cycle": { "cycleCount": 37 },
+      "location": { "locationName": "MAIN" }
+    }
+  ],
+  "profile": {
+    "error": [
+      "WATER_DRAIN_ERROR",
+      "WATER_SUPPLY_ERROR",
+      "POWER_FAIL_ERROR",
+      "LOCKED_MOTOR_ERROR",
+      "UNABLE_TO_LOCK_ERROR",
+      "OVERFILL_ERROR",
+      "DOOR_OPEN_ERROR",
+      "TEMPERATURE_SENSOR_ERROR",
+      "OUT_OF_BALANCE_ERROR",
+      "WATER_LEVEL_SENSOR_ERROR"
+    ],
+    "property": [
+      {
+        "runState": {
+          "currentState": {
+            "type": "enum",
+            "mode": ["r"],
+            "value": {
+              "r": [
+                "STEAM_SOFTENING", "INITIAL", "DETECTING", "RINSING", "RUNNING", "END", "RESERVED", "COOL_DOWN",
+                "DRYING", "ERROR", "RINSE_HOLD", "REFRESHING", "PAUSE", "SLEEP", "SPINNING", "POWER_OFF"
+              ]
+            }
+          }
+        },
+        "operation": {
+          "washerOperationMode": {
+            "type": "enum",
+            "mode": ["w"],
+            "value": { "w": ["START", "STOP", "POWER_OFF", "WAKE_UP"] }
+          }
+        },
+        "detergent": { "detergentSetting": "NORMAL" },
+        "remoteControlEnable": {
+          "remoteControlEnabled": { "type": "boolean", "mode": ["r"], "value": { "r": [false, true] } }
+        },
+        "timer": {
+          "remainHour": { "type": "range", "mode": ["r"], "value": { "r": { "max": 30, "min": 0, "step": 1, "except": [] } } },
+          "remainMinute": { "type": "range", "mode": ["r"], "value": { "r": { "max": 59, "min": 0, "step": 1, "except": [] } } },
+          "totalHour": { "type": "range", "mode": ["r"], "value": { "r": { "max": 30, "min": 0, "step": 1, "except": [] } } },
+          "totalMinute": { "type": "range", "mode": ["r"], "value": { "r": { "max": 59, "min": 0, "step": 1, "except": [] } } },
+          "relativeHourToStop": {
+            "type": "range",
+            "mode": ["r", "w"],
+            "value": {
+              "r": { "max": 19, "min": 3, "step": 1, "except": [] },
+              "w": { "max": 19, "min": 3, "step": 1, "except": [] }
+            }
+          },
+          "relativeMinuteToStop": { "type": "range", "mode": ["r"], "value": { "r": { "max": 59, "min": 0, "step": 1, "except": [] } } }
+        },
+        "location": { "locationName": "MAIN" },
+        "cycle": { "cycleCount": { "type": "number", "mode": ["r"] } }
+      }
+    ],
+    "notification": { "push": ["ERROR_DURING_WASHING", "WASHING_IS_COMPLETE"] }
+  }
+}

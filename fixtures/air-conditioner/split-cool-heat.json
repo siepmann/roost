@@ -1,0 +1,248 @@
+{
+  "deviceType": "DEVICE_AIR_CONDITIONER",
+  "modelName": null,
+  "source": "Reconstructed from the LG docs and a real split unit (modes COOL/FAN/AIR_DRY/HEAT, windStep 1-5). Not a verbatim capture.",
+  "notes": "Temperature is written to coolTargetTemperature/heatTargetTemperature per mode but always read back as targetTemperature.",
+  "state": {
+    "runState": {
+      "currentState": "NORMAL"
+    },
+    "airConJobMode": {
+      "currentJobMode": "COOL"
+    },
+    "temperature": {
+      "currentTemperature": 24.5,
+      "targetTemperature": 20,
+      "unit": "C",
+      "minTargetTemperature": 18,
+      "maxTargetTemperature": 30
+    },
+    "airFlow": {
+      "windStrength": "HIGH",
+      "windStrengthDetail": "HIGH",
+      "windStep": 2
+    },
+    "windDirection": {
+      "rotateUpDown": false
+    },
+    "operation": {
+      "airConOperationMode": "POWER_ON"
+    },
+    "display": {
+      "light": "ON"
+    },
+    "timer": {
+      "relativeStartTimer": "UNSET",
+      "relativeStopTimer": "UNSET"
+    },
+    "sleepTimer": {
+      "relativeStopTimer": "UNSET"
+    }
+  },
+  "profile": {
+    "property": {
+      "airConJobMode": {
+        "currentJobMode": {
+          "type": "enum",
+          "mode": [
+            "r",
+            "w"
+          ],
+          "value": {
+            "r": [
+              "COOL",
+              "FAN",
+              "AIR_DRY",
+              "HEAT"
+            ],
+            "w": [
+              "COOL",
+              "FAN",
+              "AIR_DRY",
+              "HEAT"
+            ]
+          }
+        }
+      },
+      "airFlow": {
+        "windStrength": {
+          "type": "enum",
+          "mode": [
+            "r",
+            "w"
+          ],
+          "value": {
+            "w": [
+              "LOW",
+              "MID",
+              "HIGH",
+              "AUTO"
+            ]
+          }
+        },
+        "windStep": {
+          "type": "range",
+          "mode": [
+            "r",
+            "w"
+          ],
+          "value": {
+            "w": {
+              "min": 1,
+              "max": 5,
+              "step": 1
+            }
+          }
+        }
+      },
+      "windDirection": {
+        "rotateUpDown": {
+          "type": "boolean",
+          "mode": [
+            "r",
+            "w"
+          ]
+        }
+      },
+      "display": {
+        "light": {
+          "type": "enum",
+          "mode": [
+            "r",
+            "w"
+          ],
+          "value": {
+            "w": [
+              "ON",
+              "OFF"
+            ]
+          }
+        }
+      },
+      "temperature": {
+        "targetTemperature": {
+          "type": "range",
+          "mode": [
+            "r",
+            "w"
+          ],
+          "value": {
+            "w": {
+              "min": 18,
+              "max": 30,
+              "step": 0.5
+            }
+          }
+        },
+        "heatTargetTemperature": {
+          "type": "range",
+          "mode": [
+            "w"
+          ],
+          "value": {
+            "w": {
+              "min": 16,
+              "max": 30,
+              "step": 0.5
+            }
+          }
+        },
+        "coolTargetTemperature": {
+          "type": "range",
+          "mode": [
+            "w"
+          ],
+          "value": {
+            "w": {
+              "min": 18,
+              "max": 30,
+              "step": 0.5
+            }
+          }
+        }
+      },
+      "timer": {
+        "relativeHourToStop": {
+          "type": "number",
+          "mode": [
+            "r",
+            "w"
+          ]
+        },
+        "relativeMinuteToStop": {
+          "type": "number",
+          "mode": [
+            "r",
+            "w"
+          ]
+        },
+        "relativeHourToStart": {
+          "type": "number",
+          "mode": [
+            "r",
+            "w"
+          ]
+        },
+        "relativeMinuteToStart": {
+          "type": "number",
+          "mode": [
+            "r",
+            "w"
+          ]
+        },
+        "relativeStopTimer": {
+          "type": "enum",
+          "mode": [
+            "r",
+            "w"
+          ],
+          "value": {
+            "w": [
+              "UNSET"
+            ]
+          }
+        },
+        "relativeStartTimer": {
+          "type": "enum",
+          "mode": [
+            "r",
+            "w"
+          ],
+          "value": {
+            "w": [
+              "UNSET"
+            ]
+          }
+        }
+      },
+      "sleepTimer": {
+        "relativeHourToStop": {
+          "type": "number",
+          "mode": [
+            "r",
+            "w"
+          ]
+        },
+        "relativeMinuteToStop": {
+          "type": "number",
+          "mode": [
+            "r",
+            "w"
+          ]
+        },
+        "relativeStopTimer": {
+          "type": "enum",
+          "mode": [
+            "r",
+            "w"
+          ],
+          "value": {
+            "w": [
+              "UNSET"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,7 @@
+# Runs the dev binary through scripts/sign-and-run.sh (see the comments there). No effect unless
+# you configure a signing identity.
+[target.aarch64-apple-darwin]
+runner = "scripts/sign-and-run.sh"
+
+[target.x86_64-apple-darwin]
+runner = "scripts/sign-and-run.sh"
