@@ -1,8 +1,10 @@
 name: CI
 
+# Pull requests (to develop and to master) run everything and are required to pass before merging. master only
+# receives merges of develop, so a run on its push would repeat the PR run: it is not triggered there.
 on:
   push:
-    branches: [master, develop]
+    branches: [develop]
   pull_request:
 
 permissions:
