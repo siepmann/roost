@@ -57,7 +57,11 @@ Texts live in `src/i18n.ts`: one flat dictionary per language, with English as t
 
 ## Releases
 
-Merging `develop` into `master` publishes a release automatically (`.github/workflows/release.yml`): it builds the macOS (Apple Silicon and Intel), Windows and Linux installers and attaches them to a GitHub Release named after the version. Before merging, bump `version` in `package.json`, `src-tauri/Cargo.toml` and `src-tauri/tauri.conf.json` (the three must match); if the tag `vX.Y.Z` already exists nothing is released.
+Merging `develop` into `master` publishes a release automatically (`.github/workflows/release.yml`): it builds the macOS (Apple Silicon), Windows and Linux installers and attaches them to a GitHub Release named after the version. Before merging, bump `version` in `package.json`, `src-tauri/Cargo.toml` and `src-tauri/tauri.conf.json` (the three must match); if the tag `vX.Y.Z` already exists nothing is released.
+
+To try the installers before releasing (for example to open the `.dmg` on a Mac), run **Build installers (test)** from the Actions tab on the branch you want. It builds macOS (Apple Silicon), Windows and Linux and keeps the files as run artifacts for 7 days, without a tag or a release.
+
+Pull requests need the CI checks (front end, and Rust on Linux, macOS and Windows) to pass before they can be merged.
 
 ## Ground rules
 
