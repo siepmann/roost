@@ -192,17 +192,35 @@ export default function App() {
     if (selected) void control.runControl(selected.deviceId, body, expected);
   };
 
+  // List shortcut: like the detail screen, the new value shows at once and is sent once the user pauses.
+  // An edit only counts while the device still reports the value it was based on.
+  const [tempEdits, setTempEdits] = useState<Record<string, { from: number | undefined; value: number }>>({});
+  const tempTimers = useRef<Record<string, number>>({});
+  const shownTemps = Object.fromEntries(
+    Object.entries(temps).map(([id, t]) => {
+      const e = tempEdits[id];
+      return [id, e && e.from === t.target ? { ...t, target: e.value } : t];
+    }),
+  );
+
   function changeTemp(d: Device, delta: number) {
-    const t = temps[d.deviceId];
+    const id = d.deviceId;
+    const t = shownTemps[id];
     const field = tempFieldFor(null, t?.mode); // field per mode, as in the LG docs
     if (t?.target === undefined || !field) return;
     const next = Math.min(t.max ?? 30, Math.max(t.min ?? 18, t.target + delta));
     if (next === t.target) return;
-    void control.runControl(
-      d.deviceId,
-      { temperature: { [field]: next, unit: t.unit ?? "C" } },
-      { temperature: { targetTemperature: next } }, // the state always reports it as targetTemperature
-    );
+    setTempEdits((prev) => ({ ...prev, [id]: { from: temps[id]?.target, value: next } }));
+    window.clearTimeout(tempTimers.current[id]);
+    tempTimers.current[id] = window.setTimeout(() => {
+      void control
+        .runControl(
+          id,
+          { temperature: { [field]: next, unit: t.unit ?? "C" } },
+          { temperature: { targetTemperature: next } }, // the state always reports it as targetTemperature
+        )
+        .finally(() => setTempEdits((prev) => Object.fromEntries(Object.entries(prev).filter(([k]) => k !== id))));
+    }, 500);
   }
 
   function togglePower(d: Device) {
@@ -311,7 +329,7 @@ export default function App() {
     <Home
       devices={devices}
       power={power}
-      temps={temps}
+      temps={shownTemps}
       summary={summary}
       locked={control.locked}
       busy={busy}
