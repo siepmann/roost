@@ -1,5 +1,6 @@
 import { defineConfig } from "vitest/config";
 import react from "@vitejs/plugin-react";
+import pkg from "./package.json";
 // @ts-expect-error type error without @types/node package
 import process from "node:process";
 const host = process.env.TAURI_DEV_HOST;
@@ -7,6 +8,9 @@ const host = process.env.TAURI_DEV_HOST;
 // https://vite.dev/config/
 export default defineConfig(() => ({
   plugins: [react()],
+
+  // The version shown in About comes from package.json (kept equal to Cargo.toml and tauri.conf.json).
+  define: { __APP_VERSION__: JSON.stringify(pkg.version) },
 
   test: { include: ["src/**/*.test.ts"], setupFiles: ["src/test-setup.ts"] },
 
