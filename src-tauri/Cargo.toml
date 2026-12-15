@@ -1,6 +1,6 @@
 [package]
 name = "roost"
-version = "0.1.0"
+version = "0.1.1"
 description = "A menu bar app to monitor and control smart home appliances"
 authors = ["you"]
 edition = "2024"
