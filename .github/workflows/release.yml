@@ -6,10 +6,10 @@ name: Release
 # To ship a new version: bump `version` in package.json, src-tauri/Cargo.toml and src-tauri/tauri.conf.json
 # (the three must match) in develop, then merge it. If the tag vX.Y.Z already exists nothing is built, so a
 # merge without a version bump does not republish.
+# There is no manual trigger on purpose: to build installers without publishing, use "Build installers (test)".
 on:
   push:
     branches: [master]
-  workflow_dispatch:
 
 permissions:
   contents: write
