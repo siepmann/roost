@@ -21,8 +21,10 @@ tauri-build = { version = "2", features = [] }
 tauri = { version = "2", features = ["tray-icon", "image-png", "macos-private-api"] }
 tauri-plugin-opener = "2"
 tauri-plugin-http = "2"
-rumqttc = { version = "0.24", default-features = false, features = ["use-rustls"] }
+rumqttc = { version = "0.25", default-features = false, features = ["use-rustls"] }
 rcgen = "0.13"
+# Same rustls that rumqttc uses; declared so the `aws-lc-rs` crypto provider is always enabled (see mqtt.rs).
+rustls = { version = "0.23", default-features = false, features = ["aws_lc_rs", "std", "tls12"] }
 rustls-pemfile = "2"
 webpki-roots = "0.26"
 keyring = { version = "3", features = ["apple-native", "windows-native", "sync-secret-service"] }
