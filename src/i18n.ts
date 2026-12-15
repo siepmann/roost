@@ -58,7 +58,7 @@ const en = {
   "ac.swing": "Swing (up / down)",
   "ac.displayLight": "Display light",
   "ac.timer": "Timer",
-  "ac.open": "Open ›",
+  "common.open": "Open ›",
   "ac.otherSettings": "Other settings",
 
   // timers
@@ -102,6 +102,23 @@ const en = {
   "settings.lastEvent": "last event {time}",
   "settings.reconnect": "Reconnect",
   "settings.disclaimer": "Independent open-source project. Not affiliated with LG Electronics.",
+  "settings.about": "About Roost",
+
+  // about
+  "about.title": "About",
+  "about.version": "Version {version}",
+  "about.tagline": "A menu bar app to monitor and control your LG ThinQ appliances.",
+  "about.notAffiliated": "Not affiliated with LG",
+  "about.disclaimer":
+    "Roost is an independent, open-source project. It is not affiliated with, endorsed by or sponsored by LG Electronics. LG and ThinQ are trademarks of their respective owners.",
+  "about.howItWorks": "How it works",
+  "about.privacy":
+    "Roost talks only to LG's official ThinQ Connect API, using your own personal access token. The token stays in your system keychain, and nothing is sent anywhere else.",
+  "about.personalUse": "LG limits personal access tokens to personal, non-commercial use.",
+  "about.project": "Project",
+  "about.github": "Source code on GitHub ↗",
+  "about.issues": "Issues and suggestions ↗",
+  "about.license": "Free software under the MIT license.",
 
   // region names
   "region.kic": "South Asia, East Asia and Pacific",
@@ -206,7 +223,7 @@ const ptBR: Dict = {
   "ac.swing": "Oscilar (cima / baixo)",
   "ac.displayLight": "Luz do visor",
   "ac.timer": "Timer",
-  "ac.open": "Abrir ›",
+  "common.open": "Abrir ›",
   "ac.otherSettings": "Outras configurações",
 
   "timer.title": "Timer",
@@ -247,6 +264,22 @@ const ptBR: Dict = {
   "settings.lastEvent": "último evento {time}",
   "settings.reconnect": "Reconectar",
   "settings.disclaimer": "Projeto independente e de código aberto. Sem vínculo com a LG Electronics.",
+  "settings.about": "Sobre o Roost",
+
+  "about.title": "Sobre",
+  "about.version": "Versão {version}",
+  "about.tagline": "Um app de barra de menus para acompanhar e controlar seus aparelhos LG ThinQ.",
+  "about.notAffiliated": "Sem vínculo com a LG",
+  "about.disclaimer":
+    "O Roost é um projeto independente e de código aberto. Não tem vínculo, aprovação nem patrocínio da LG Electronics. LG e ThinQ são marcas registradas de seus respectivos donos.",
+  "about.howItWorks": "Como funciona",
+  "about.privacy":
+    "O Roost conversa apenas com a API oficial ThinQ Connect da LG, usando o seu próprio token de acesso pessoal. O token fica no chaveiro do sistema, e nada é enviado para outro lugar.",
+  "about.personalUse": "A LG limita os tokens de acesso pessoal ao uso pessoal e não comercial.",
+  "about.project": "Projeto",
+  "about.github": "Código-fonte no GitHub ↗",
+  "about.issues": "Problemas e sugestões ↗",
+  "about.license": "Software livre sob a licença MIT.",
 
   "region.kic": "Sul da Ásia, Leste da Ásia e Pacífico",
   "region.aic": "Américas",
