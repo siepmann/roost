@@ -69,7 +69,11 @@ fn tls_config(id: &Identity) -> Result<ClientConfig> {
         rustls_pemfile::certs(&mut id.cert_pem.as_bytes()).collect::<std::io::Result<Vec<_>>>()?;
     let key =
         rustls_pemfile::private_key(&mut id.key_pem.as_bytes())?.ok_or(Error::NoPrivateKey)?;
-    Ok(ClientConfig::builder()
+    // The provider is chosen explicitly: rustls 0.23 panics in `ClientConfig::builder()` when the build has
+    // more than one provider enabled (here `ring` and `aws-lc-rs` both are, through other crates).
+    let provider = Arc::new(rustls::crypto::aws_lc_rs::default_provider());
+    Ok(ClientConfig::builder_with_provider(provider)
+        .with_safe_default_protocol_versions()?
         .with_root_certificates(roots)
         .with_client_auth_cert(certs, key)?)
 }
@@ -139,4 +143,32 @@ pub fn mqtt_disconnect(app: AppHandle, state: State<Mqtt>) {
         t.abort();
     }
     let _ = app.emit("lg-mqtt-status", "disconnected");
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// Building the TLS config must not panic: rustls 0.23 aborts if it can't pick a crypto provider.
+    #[test]
+    fn builds_a_tls_config_from_a_stored_identity() {
+        let key = rcgen::generate_simple_self_signed(vec!["roost.test".to_string()]).unwrap();
+        let id = Identity {
+            key_pem: key.key_pair.serialize_pem(),
+            cert_pem: key.cert.pem(),
+            topics: vec![],
+        };
+        assert!(tls_config(&id).is_ok());
+    }
+
+    #[test]
+    fn rejects_an_identity_without_a_private_key() {
+        let key = rcgen::generate_simple_self_signed(vec!["roost.test".to_string()]).unwrap();
+        let id = Identity {
+            key_pem: String::new(),
+            cert_pem: key.cert.pem(),
+            topics: vec![],
+        };
+        assert!(tls_config(&id).is_err());
+    }
 }
